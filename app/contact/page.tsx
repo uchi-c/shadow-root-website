@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/button-link";
 import { pageMetadata } from "@/lib/metadata";
+import { serviceCatalog } from "@/lib/service-catalog";
 import { pageByPath, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = pageMetadata(pageByPath("/contact"));
@@ -88,6 +89,24 @@ export default function ContactPage() {
               placeholder="Organization"
               disabled={!formReady}
             />
+            <select
+              name="requested_service"
+              className="min-h-12 rounded-md border border-line bg-ink px-4 text-sm text-ivory outline-none focus:border-trust disabled:cursor-not-allowed disabled:text-steel"
+              defaultValue=""
+              required
+              disabled={!formReady}
+            >
+              <option value="" disabled>
+                Request this service
+              </option>
+              {serviceCatalog.map((service) => (
+                <option key={service.title} value={`${service.title} - ${service.price}`}>
+                  {service.title} ({service.price})
+                </option>
+              ))}
+              <option value="Partnership / pilot discussion">Partnership / pilot discussion</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
             <textarea
               name="message"
               className="min-h-32 rounded-md border border-line bg-ink px-4 py-3 text-sm text-ivory outline-none placeholder:text-steel focus:border-trust"
