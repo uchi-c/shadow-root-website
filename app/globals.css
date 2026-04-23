@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(101, 214, 173, 0.12), transparent 26rem),
+    linear-gradient(135deg, #070b0f 0%, #0d1317 42%, #11110d 100%);
+  color: #f2efe7;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(101, 214, 173, 0.35);
+}
+
+.grid-surface {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.service-map {
+  position: relative;
+  display: grid;
+  min-height: 420px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background:
+    linear-gradient(135deg, rgba(101, 214, 173, 0.08), transparent 38%),
+    linear-gradient(315deg, rgba(200, 135, 75, 0.12), transparent 36%),
+    #080d12;
+  padding: 1rem;
+}
+
+.service-map::before,
+.service-map::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(101, 214, 173, 0.2);
+  transform: rotate(18deg);
+}
+
+.service-map::after {
+  inset: 24%;
+  border-color: rgba(200, 135, 75, 0.28);
+  transform: rotate(-14deg);
+}
+
+.service-map__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 112px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f2efe7;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.service-map__node--primary {
+  grid-column: span 2;
+  background: rgba(101, 214, 173, 0.12);
+  color: #65d6ad;
+  font-size: 1.25rem;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  header,
+  footer {
+    display: none;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+}
